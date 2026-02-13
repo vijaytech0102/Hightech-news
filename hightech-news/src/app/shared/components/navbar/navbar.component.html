@@ -1,0 +1,74 @@
+<nav class="navbar">
+  <div class="navbar-container">
+    <!-- Logo -->
+    <div class="navbar-brand" (click)="navigateTo('/')">
+      <h1>🚀 HighTech News</h1>
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="menu-toggle" (click)="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <!-- Navigation Menu -->
+    <ul class="nav-menu" [class.active]="isMenuOpen">
+      <li><a (click)="navigateTo('/')">Home</a></li>
+      <li><a (click)="navigateTo('/news')">All News</a></li>
+      <li class="dropdown">
+        <a>Categories ▼</a>
+        <ul class="dropdown-menu">
+          <li><a (click)="navigateTo('/category/ai')">AI</a></li>
+          <li><a (click)="navigateTo('/category/web')">Web</a></li>
+          <li><a (click)="navigateTo('/category/cloud')">Cloud</a></li>
+          <li><a (click)="navigateTo('/category/mobile')">Mobile</a></li>
+          <li><a (click)="navigateTo('/category/cybersecurity')">Cybersecurity</a></li>
+        </ul>
+      </li>
+
+      <!-- Admin Dashboard (only for admins) -->
+      <li *ngIf="(currentUser$ | async) as user; else notAdmin">
+        <div *ngIf="user.role === 'ROLE_ADMIN'" class="dropdown">
+          <a>Admin ▼</a>
+          <ul class="dropdown-menu">
+            <li><a (click)="navigateTo('/admin/dashboard')">Dashboard</a></li>
+          </ul>
+        </div>
+      </li>
+      <ng-template #notAdmin></ng-template>
+
+      <!-- Authentication Links -->
+      <li *ngIf="(currentUser$ | async) as user; else notLoggedIn" class="auth-section">
+        <div class="user-info">
+          <span class="user-name">{{ user.firstName }} {{ user.lastName }}</span>
+          <button class="btn btn-logout" (click)="logout()">Logout</button>
+        </div>
+      </li>
+      <ng-template #notLoggedIn>
+        <li class="auth-section">
+          <div class="auth-buttons-box">
+            <a (click)="navigateTo('/auth/login')" class="btn btn-login">Login</a>
+            <a (click)="navigateTo('/auth/register')" class="btn btn-register">Sign Up</a>
+          </div>
+        </li>
+      </ng-template>
+    </ul>
+
+    <!-- Search Bar -->
+    <div class="search-bar">
+      <input 
+        type="text" 
+        placeholder="Search news..."
+        #searchInput
+        (keyup.enter)="search(searchInput.value)"
+      >
+      <button (click)="search(searchInput.value)">🔍</button>
+    </div>
+
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" (click)="toggleTheme()" title="Toggle Dark/Light Mode">
+      {{ (isDarkMode$ | async) ? '☀️' : '🌙' }}
+    </button>
+  </div>
+</nav>

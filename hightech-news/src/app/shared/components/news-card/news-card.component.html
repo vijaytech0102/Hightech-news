@@ -1,0 +1,39 @@
+<div class="news-card">
+  <!-- Card Image -->
+  <div class="card-image">
+    <img [src]="news.imageUrl" [alt]="news.title" />
+    <span class="category-badge">{{ news.category }}</span>
+  </div>
+
+  <!-- Card Content -->
+  <div class="card-content">
+    <!-- Title -->
+    <h3 class="card-title">{{ news.title }}</h3>
+
+    <!-- Description -->
+    <p class="card-description">{{ news.description }}</p>
+
+    <!-- Meta Information -->
+    <div class="card-meta">
+      <span class="meta-item">
+        <strong>{{ news.author }}</strong>
+      </span>
+      <span class="meta-item">{{ formatDate(news.publishedDate) }}</span>
+    </div>
+
+    <!-- Stats -->
+    <div class="card-stats">
+      <span class="stat">
+        <i>👁️</i> {{ news.views | number }}
+      </span>
+      <span class="stat">
+        <i>❤️</i> {{ news.likes | number }}
+      </span>
+    </div>
+
+    <!-- Read More Button -->
+    <button class="read-more-btn" (click)="viewDetails()">
+      Read More →
+    </button>
+  </div>
+</div>

@@ -1,0 +1,418 @@
+/* Navbar Container */
+.navbar {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+  padding: 0;
+  box-shadow: var(--shadow-md);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: background 0.3s ease;
+}
+
+.navbar-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 30px;
+  flex-wrap: nowrap;
+  gap: 20px;
+  overflow: visible;
+}
+
+/* Logo */
+.navbar-brand {
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.navbar-brand:hover {
+  transform: scale(1.05);
+}
+
+.navbar-brand h1 {
+  margin: 0;
+  padding: 15px 0;
+  color: var(--text-inverse);
+  font-size: 24px;
+  white-space: nowrap;
+}
+
+/* Navigation Menu */
+.nav-menu {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 25px;
+  flex: 1;
+  justify-content: center;
+  min-height: 40px;
+  align-items: center;
+}
+
+.nav-menu li {
+  position: relative;
+}
+
+.nav-menu a {
+  color: var(--text-inverse);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 10px 0;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  display: block;
+}
+
+.nav-menu a:hover {
+  color: var(--secondary-color);
+}
+
+/* Dropdown Menu */
+.dropdown {
+  position: relative;
+}
+
+.dropdown:hover .dropdown-menu {
+  display: flex;
+  flex-direction: column;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  list-style: none;
+  margin: 0;
+  padding: 10px 0;
+  border-radius: 4px;
+  min-width: 150px;
+  box-shadow: var(--shadow-md);
+  z-index: 1000;
+}
+
+.dropdown-menu li {
+  margin: 0;
+}
+
+.dropdown-menu a {
+  color: var(--text-primary);
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--border-light);
+  display: block;
+}
+
+.dropdown-menu a:hover {
+  background: var(--bg-hover);
+  color: var(--primary-color);
+}
+
+/* Search Bar */
+.search-bar {
+  display: flex;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 25px;
+  padding: 5px 10px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  flex-shrink: 0;
+}
+
+.search-bar input {
+  border: none;
+  background: transparent;
+  color: var(--text-inverse);
+  padding: 8px 10px;
+  outline: none;
+  width: 160px;
+  font-size: 13px;
+  font-size: 14px;
+}
+
+.search-bar input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.search-bar button {
+  background: transparent;
+  border: none;
+  color: var(--text-inverse);
+  cursor: pointer;
+  padding: 8px 10px;
+  font-size: 16px;
+  transition: transform 0.3s ease;
+}
+
+.search-bar button:hover {
+  transform: scale(1.2);
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+  background: transparent;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  color: var(--text-inverse);
+  padding: 8px 12px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 18px;
+  transition: all 0.3s ease;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: rotate(20deg);
+}
+
+/* Authentication Buttons */
+.auth-section {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+/* Auth buttons container */
+.auth-buttons-box {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+}
+
+.btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.btn-icon {
+  font-size: 16px;
+}
+
+.btn-text {
+  display: inline-block;
+}
+
+/* Login Button */
+.btn-login {
+  background: #1976d2;
+  color: white;
+  border: none;
+  box-shadow: none;
+  font-weight: 600;
+  padding: 10px 24px;
+  font-size: 14px;
+  margin: 0;
+}
+
+.btn-login:hover {
+  background: #1565c0;
+  box-shadow: none;
+  transform: none;
+}
+
+.btn-login:active {
+  background: #0d47a1;
+  transform: none;
+}
+
+/* Register/Sign Up Button */
+.btn-register {
+  background: white;
+  color: #1976d2;
+  border: 1px solid #1976d2;
+  box-shadow: none;
+  font-weight: 600;
+  padding: 9px 24px;
+  font-size: 14px;
+  margin: 0;
+}
+
+.btn-register:hover {
+  background: #f5f5f5;
+  transform: none;
+}
+
+.btn-register:active {
+  background: #eeeeee;
+  transform: none;
+}
+
+/* Logout Button */
+.btn-logout {
+  background: #1976d2;
+  color: white;
+  border: none;
+  box-shadow: none;
+  font-weight: 600;
+  padding: 9px 20px;
+  font-size: 13px;
+}
+
+.btn-logout:hover {
+  background: #1565c0;
+  transform: none;
+}
+
+.btn-logout:active {
+  background: #0d47a1;
+  transform: none;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-inverse);
+  background: transparent;
+  padding: 0 10px;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+  margin: 0;
+}
+
+.user-name {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* Mobile Menu Toggle */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  gap: 6px;
+}
+
+.menu-toggle span {
+  width: 25px;
+  height: 3px;
+  background: var(--text-inverse);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .navbar-container {
+    flex-wrap: wrap;
+    padding: 10px 20px;
+  }
+
+  .nav-menu {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 10px;
+  }
+
+  .nav-menu.active {
+    display: flex;
+  }
+
+  .nav-menu li {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .nav-menu a {
+    padding: 12px 0;
+  }
+
+  .auth-section {
+    width: 100%;
+    margin-left: 0;
+    margin-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding-top: 10px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .btn-login,
+  .btn-register {
+    flex: 1;
+    min-width: 100px;
+  }
+
+  .user-info {
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .btn-logout {
+    width: 100%;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .search-bar {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .search-bar input {
+    width: 100%;
+  }
+
+  .dropdown-menu {
+    position: static;
+    background: var(--bg-secondary);
+    display: flex;
+    flex-direction: column;
+    margin-top: 10px;
+    border-radius: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar-brand h1 {
+    font-size: 18px;
+  }
+
+  .search-bar {
+    order: 3;
+    max-width: 100%;
+  }
+
+  .search-bar input {
+    width: 100%;
+  }
+
+  .theme-toggle {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
+}
+

@@ -1,0 +1,74 @@
+<!-- Error Alert -->
+<div class="error-alert" *ngIf="errorMessage">
+  <p>⚠️ {{ errorMessage }}</p>
+  <button (click)="dismissError()">✕</button>
+</div>
+
+<!-- Loading State -->
+<app-loader *ngIf="isLoading"></app-loader>
+
+<!-- Article Not Found -->
+<div class="not-found" *ngIf="articleNotFound && !isLoading">
+  <h2>Article not found</h2>
+  <p>The article you're looking for doesn't exist or has been removed.</p>
+  <button (click)="goBack()" class="back-btn">← Back to News</button>
+</div>
+
+<!-- Article Content -->
+<article class="article-container" *ngIf="article && !isLoading && !articleNotFound">
+  <!-- Back Button -->
+  <button (click)="goBack()" class="back-btn">← Back to News</button>
+
+  <!-- Article Header -->
+  <header class="article-header">
+    <h1>{{ article.title }}</h1>
+    <div class="article-meta">
+      <span class="category-badge">{{ article.category }}</span>
+      <span class="author">By {{ article.author }}</span>
+      <span class="date">{{ formatDate(article.publishedDate) }}</span>
+    </div>
+  </header>
+
+  <!-- Article Image -->
+  <div class="article-image">
+    <img [src]="article.imageUrl" [alt]="article.title" />
+  </div>
+
+  <!-- Article Stats -->
+  <div class="article-stats">
+    <span class="stat">
+      <i>👁️</i> {{ article.views | number }} Views
+    </span>
+    <span class="stat">
+      <i>❤️</i> {{ article.likes | number }} Likes
+    </span>
+  </div>
+
+  <!-- Article Content -->
+  <div class="article-content">
+    <p class="description">{{ article.description }}</p>
+    <p>{{ article.content }}</p>
+    <p>This is a detailed article about {{ article.title }}. In a real-world scenario, this section would contain the full article content fetched from your backend API.</p>
+  </div>
+
+  <!-- Share Section -->
+  <div class="share-section">
+    <h3>Share this article:</h3>
+    <div class="share-buttons">
+      <button class="share-btn twitter">Share on Twitter</button>
+      <button class="share-btn facebook">Share on Facebook</button>
+      <button class="share-btn linkedin">Share on LinkedIn</button>
+    </div>
+  </div>
+
+  <!-- Related Articles -->
+  <section class="related-articles" *ngIf="relatedArticles.length > 0">
+    <h2>Related Articles</h2>
+    <div class="related-grid">
+      <app-news-card 
+        *ngFor="let article of relatedArticles" 
+        [news]="article">
+      </app-news-card>
+    </div>
+  </section>
+</article>

@@ -1,0 +1,19 @@
+<div class="category-container">
+  <h1>{{ categoryName | uppercase }} News</h1>
+  
+  <div *ngIf="loading" class="loading">
+    <app-loader></app-loader>
+  </div>
+
+  <div *ngIf="error" class="error-message">
+    {{ error }}
+  </div>
+
+  <div *ngIf="!loading && newsList.length === 0" class="no-news">
+    <p>No news found for this category.</p>
+  </div>
+
+  <div class="news-grid" *ngIf="!loading && newsList.length > 0">
+    <app-news-card *ngFor="let news of newsList" [news]="news"></app-news-card>
+  </div>
+</div>

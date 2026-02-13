@@ -1,0 +1,48 @@
+<!-- Loading State -->
+<app-loader *ngIf="isLoading"></app-loader>
+
+<!-- Error Alert -->
+<div class="error-alert" *ngIf="errorMessage">
+  <p>⚠️ {{ errorMessage }}</p>
+  <button (click)="dismissError()">✕</button>
+</div>
+
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="hero-content">
+    <h1>🚀 Welcome to HighTech News</h1>
+    <p>Stay updated with the latest technology trends, AI breakthroughs, and industry insights.</p>
+  </div>
+</section>
+
+<!-- Trending News Section -->
+<section class="section" *ngIf="!isLoading && trendingNews.length > 0">
+  <h2 class="section-title">🔥 Trending Now</h2>
+  <div class="trending-grid">
+    <div *ngFor="let article of trendingNews" class="trending-item">
+      <div class="trending-image">
+        <img [src]="article.imageUrl" [alt]="article.title" />
+        <span class="trending-badge">Trending</span>
+      </div>
+      <h3>{{ article.title }}</h3>
+      <p>{{ article.description }}</p>
+    </div>
+  </div>
+</section>
+
+<!-- Featured News Section -->
+<section class="section" *ngIf="!isLoading && featuredNews.length > 0">
+  <h2 class="section-title">📰 Featured Articles</h2>
+  <div class="news-grid">
+    <app-news-card 
+      *ngFor="let article of featuredNews" 
+      [news]="article">
+    </app-news-card>
+  </div>
+</section>
+
+<!-- Empty State -->
+<div class="empty-state" *ngIf="!isLoading && featuredNews.length === 0">
+  <h3>No news available</h3>
+  <p>Please try again later</p>
+</div>

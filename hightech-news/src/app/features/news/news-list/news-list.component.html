@@ -1,0 +1,85 @@
+<!-- Error Alert -->
+<div class="error-alert" *ngIf="errorMessage">
+  <p>⚠️ {{ errorMessage }}</p>
+  <button (click)="dismissError()">✕</button>
+</div>
+
+<!-- Page Header -->
+<div class="page-header">
+  <h1>📰 All News</h1>
+</div>
+
+<!-- Filters Section -->
+<div class="filters-section">
+  <!-- Search Bar -->
+  <div class="search-container">
+    <input 
+      type="text" 
+      placeholder="Search news..."
+      [(ngModel)]="searchQuery"
+      (keyup.enter)="search()"
+    >
+    <button (click)="search()" class="search-btn">🔍 Search</button>
+  </div>
+
+  <!-- Category Filter -->
+  <div class="category-filter">
+    <h3>Categories:</h3>
+    <div class="category-buttons">
+      <button 
+        *ngFor="let category of categories"
+        [class.active]="selectedCategory === category"
+        (click)="filterByCategory(category)"
+        class="category-btn"
+      >
+        {{ category }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Clear Filters -->
+  <button (click)="clearFilters()" class="clear-filters-btn" *ngIf="selectedCategory || searchQuery">
+    Clear Filters
+  </button>
+</div>
+
+<!-- Loading State -->
+<app-loader *ngIf="isLoading"></app-loader>
+
+<!-- News Grid -->
+<div class="news-grid" *ngIf="!isLoading && newsList.length > 0">
+  <app-news-card 
+    *ngFor="let article of newsList" 
+    [news]="article">
+  </app-news-card>
+</div>
+
+<!-- Empty State -->
+<div class="empty-state" *ngIf="!isLoading && newsList.length === 0">
+  <h3>📭 No articles found</h3>
+  <p>Try adjusting your search or filters</p>
+  <button (click)="clearFilters()" class="clear-filters-btn">Clear Filters</button>
+</div>
+
+<!-- Pagination -->
+<div class="pagination" *ngIf="!isLoading && newsList.length > 0">
+  <button 
+    (click)="prevPage()" 
+    [disabled]="currentPage === 1"
+    class="pagination-btn"
+  >
+    ← Previous
+  </button>
+
+  <div class="pagination-info">
+    Page {{ currentPage }} of {{ getTotalPages() }}
+  </div>
+
+  <button 
+    (click)="nextPage()" 
+    [disabled]="currentPage === getTotalPages()"
+    class="pagination-btn"
+  >
+    Next →
+  </button>
+</div>

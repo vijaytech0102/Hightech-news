@@ -1,0 +1,162 @@
+<div class="admin-dashboard">
+  <nav class="navbar">
+    <div class="navbar-content">
+      <h1>Admin Dashboard</h1>
+      <button (click)="logout()" class="btn btn-logout">Logout</button>
+    </div>
+  </nav>
+
+  <div class="dashboard-container">
+    <div class="dashboard-header">
+      <div class="header-left">
+        <h2>News Management</h2>
+        <p>Total Articles: {{ articles.length }}</p>
+      </div>
+      <button (click)="openForm()" class="btn btn-success btn-add">+ Add New Article</button>
+    </div>
+
+    <div *ngIf="error" class="alert alert-danger">
+      {{ error }}
+    </div>
+
+    <!-- Add/Edit Article Form -->
+    <div *ngIf="showForm" class="form-modal">
+      <div class="form-container">
+        <div class="form-header">
+          <h3>{{ editingId ? 'Edit Article' : 'Create New Article' }}</h3>
+          <button (click)="closeForm()" class="btn-close">&times;</button>
+        </div>
+
+        <form (ngSubmit)="onSubmit()">
+          <div class="form-group">
+            <label>Title *</label>
+            <input
+              type="text"
+              class="form-control"
+              [(ngModel)]="formData.title"
+              name="title"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Description *</label>
+            <textarea
+              class="form-control"
+              [(ngModel)]="formData.description"
+              name="description"
+              rows="3"
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Content *</label>
+            <textarea
+              class="form-control"
+              [(ngModel)]="formData.content"
+              name="content"
+              rows="6"
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Category *</label>
+              <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="formData.category"
+                name="category"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label>Author *</label>
+              <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="formData.author"
+                name="author"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Image URL *</label>
+            <input
+              type="url"
+              class="form-control"
+              [(ngModel)]="formData.imageUrl"
+              name="imageUrl"
+              required
+            />
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" [disabled]="loading">
+              {{ loading ? 'Saving...' : 'Save Article' }}
+            </button>
+            <button type="button" (click)="closeForm()" class="btn btn-secondary">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-box">
+      <input
+        type="text"
+        placeholder="Search articles by title, description, or category..."
+        [(ngModel)]="searchTerm"
+        (input)="onSearchChange()"
+        class="search-input"
+      />
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="loading" class="loading">
+      <p>Loading...</p>
+    </div>
+
+    <!-- Articles Table -->
+    <div *ngIf="!loading" class="articles-table-container">
+      <table class="articles-table" *ngIf="filteredArticles.length > 0; else noArticles">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Author</th>
+            <th>Published Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let article of filteredArticles">
+            <td>
+              <strong>{{ article.title }}</strong>
+            </td>
+            <td>
+              <span class="badge">{{ article.category }}</span>
+            </td>
+            <td>{{ article.author }}</td>
+            <td>{{ article.publishedDate | date: 'medium' }}</td>
+            <td class="actions-cell">
+              <button (click)="openForm(article)" class="btn btn-sm btn-edit">Edit</button>
+              <button (click)="deleteArticle(article.id, article.title)" class="btn btn-sm btn-delete">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <ng-template #noArticles>
+        <div class="no-articles">
+          <p>{{ searchTerm ? 'No articles found matching your search.' : 'No articles found. Create one to get started!' }}</p>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+</div>
